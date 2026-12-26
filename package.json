@@ -12,7 +12,8 @@
     "dev": "concurrently -k -n mcp,host \"npm run dev -w @econ/mcp-server\" \"npm run dev -w @econ/host\"",
     "test": "npm run test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "build": "npm run build --workspaces --if-present"
+    "build": "npm run build --workspaces --if-present",
+    "basic-host": "node scripts/basic-host.mjs"
   },
   "devDependencies": {
     "@types/node": "20.19.43",

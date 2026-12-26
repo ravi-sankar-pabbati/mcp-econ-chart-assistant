@@ -89,6 +89,7 @@ Open <http://localhost:5173>.
 |---|---|
 | `npm test` | Unit tests |
 | `npm run typecheck` | TypeScript check |
+| `npm run basic-host` | The official example host, see below |
 | `npm run build` | Builds the chart app, sandbox page and chat UI. Stop `npm run dev` first |
 | `npm run dev -w @econ/mcp-server` | MCP server only (enough for basic-host and Claude) |
 
@@ -106,22 +107,26 @@ Once a chart is on screen, a request that names no country uses that chart's cou
 
 ## Test in basic-host
 
-`basic-host` is the official example host. Run `npm run dev -w @econ/mcp-server` here, then in a
-second terminal, **from a folder outside this project**:
+`basic-host` is the official example host. It is useful for checking the server and chart without the
+chat host or an API key. In one terminal:
 
 ```sh
-git clone --depth 1 --branch v2.2.0 https://github.com/modelcontextprotocol/ext-apps.git
-cp -R ext-apps/examples/basic-host ./basic-host
-cd basic-host
-npm install
-# The example normally gets these from the monorepo root.
-npm install -D @types/cors@2.8.19 cross-env@10.1.0 tsx@4.23.16
-npm run build
-SERVERS='["http://localhost:3001/mcp"]' npx tsx serve.ts
+npm run dev -w @econ/mcp-server
+```
+
+In a second terminal:
+
+```sh
+npm run basic-host
 ```
 
 Open <http://localhost:8080>, pick `show_economic_chart`, enter `{"metric":"both","country":"DE"}`
 and press **Call Tool**.
+
+The first run needs network access and takes a few minutes: it downloads `basic-host` (tag v2.2.0)
+from [ext-apps](https://github.com/modelcontextprotocol/ext-apps) into `basic-host-local/`, which git
+ignores, then installs and builds it. Later runs start straight away. To start over, delete
+`basic-host-local/`. Ports 8080 and 8081 must be free.
 
 ## Test in Claude
 

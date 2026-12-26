@@ -237,7 +237,7 @@ npm run typecheck
 
 There are no automated browser tests. UI behaviour was checked by hand.
 
-To work on the server or chart alone, use `basic-host` (steps in the
+To work on the server or chart alone, run `npm run basic-host`, the official example host (see the
 [README](../README.md#test-in-basic-host)). It shows the raw tool input, tool result and model
 context next to the chart:
 
